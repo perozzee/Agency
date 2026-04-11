@@ -1,14 +1,26 @@
 import React from 'react'
 import assets from './assets/assets'
+import { motion } from "motion/react"
 
 const Footer = ({theme}) => {
   return (
-    <div className='bg-slate-50 dark:bg-gray-900 pt-10 sm:pt-10 mt-20 sm:mt-40 px-4 sm:px-10 lg:px-24 xl:px-40'>
+    <motion.div
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8 }}
+      viewport={{ once: true }}
 
+      className='bg-slate-50 dark:bg-gray-900 pt-10 sm:pt-10 mt-20 sm:mt-40 px-4 sm:px-10 lg:px-24 xl:px-40'>
         {/* Footer top */}
         <div className='flex justify-between lg:items-center max-lg:flex-col gap-10'>
 
-            <div className='space-y-5 text-sm text-gray-700 dark:text-gray-400'>
+            <motion.div
+            initial={{opacity:0, y:-30}}
+            whileInView={{opacity:1, y:0}}
+            transition={{duration: 0.6, delay: 0.2}}
+            viewport={{ once: true }}
+
+            className='space-y-5 text-sm text-gray-700 dark:text-gray-400'>
                 <img src={theme === 'dark' ? assets.logo_dark : assets.logo} className='w-32 sm:2-44' alt="" />
                 <p className='max-w-md'>From Strategy to execution, we craft digital solutions that move your business forward</p>
 
@@ -18,10 +30,16 @@ const Footer = ({theme}) => {
                     <li><a className='hover:text-primary' href='#our-work'>Our Work</a></li>
                     <li><a className='hover:text-primary' href='#contact-us'>Contact Us</a></li>
                 </ul>
-            </div>
+            </motion.div>
 
 
-            <div className='text-gray-600 dark:text-gray-400'>
+            <motion.div
+            initial={{opacity:0, y:30}}
+            whileInView={{opacity:1, y:0}}
+            transition={{duration: 0.6, delay: 0.3}}
+            viewport={{ once: true }}
+
+            className='text-gray-600 dark:text-gray-400'>
                 <h3 className='font-semibold'>Subscribe to our newsletter</h3>
                 <p className='text-sm mt-2 mb-6'>Get the latest news and updates right in your inbox weekly.</p>
 
@@ -29,13 +47,19 @@ const Footer = ({theme}) => {
                     <input type='email' placeholder='Enter your email' className='w-full p-3 text-sm outline-none rounded dark:text-gray-200 bg-transparent border border-gray-400 dark:border-gray-500'/>
                     <button className='px-4 py-2 bg-primary text-white rounded-r-lg text-sm mt-2 sm:mt-0 hover:scale-103 transition-all'>Subscribe</button>
                 </div>
-            </div>
+            </motion.div>
         </div>
         
         <hr className='border-gray-300 dark:border-gray-600 my-6'/>
 
         {/* Footer top */}
-        <div className='pb-6 text-sm text-gray-500 flex justify-center sm:justify-between gap-4 flex-wrap'>
+        <motion.div
+        initial={{opacity:0}}
+        whileInView={{opacity:1}}
+        transition={{duration: 0.6, delay: 0.3}}
+        viewport={{ once: true }}
+        
+        className='pb-6 text-sm text-gray-500 flex justify-center sm:justify-between gap-4 flex-wrap'>
             <p>Copyright 2026 © Perozzee - All Rights Reserved</p>
 
             <div className='flex items-center justify-between gap-4'>
@@ -44,9 +68,9 @@ const Footer = ({theme}) => {
                 <img src={assets.instagram_icon} alt="" />
                 <img src={assets.linkedin_icon} alt="" />
             </div>
-        </div>
+        </motion.div>
       
-    </div>
+    </motion.div>
   )
 }
 
